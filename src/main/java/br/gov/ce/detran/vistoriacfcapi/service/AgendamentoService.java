@@ -17,7 +17,6 @@ import br.gov.ce.detran.vistoriacfcapi.entity.Agendamento;
 import br.gov.ce.detran.vistoriacfcapi.entity.CFC;
 import br.gov.ce.detran.vistoriacfcapi.entity.Endereco;
 import br.gov.ce.detran.vistoriacfcapi.entity.TipoVistoria;
-import br.gov.ce.detran.vistoriacfcapi.entity.TipoEndereco;
 import br.gov.ce.detran.vistoriacfcapi.entity.Usuario;
 import br.gov.ce.detran.vistoriacfcapi.repository.AgendamentoRepository;
 import br.gov.ce.detran.vistoriacfcapi.repository.CFCRepository;

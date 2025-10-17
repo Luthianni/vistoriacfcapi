@@ -1,8 +1,5 @@
 package br.gov.ce.detran.vistoriacfcapi.web.controller;
 
-import java.util.HashMap;
-
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -13,12 +10,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.gov.ce.detran.vistoriacfcapi.entity.CFC;
 import br.gov.ce.detran.vistoriacfcapi.entity.Endereco;
 import br.gov.ce.detran.vistoriacfcapi.jwt.JwtUserDetails;
-import br.gov.ce.detran.vistoriacfcapi.service.CFCService;
 import br.gov.ce.detran.vistoriacfcapi.service.EnderecoService;
-import br.gov.ce.detran.vistoriacfcapi.service.UsuarioService;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.EnderecoCreateDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.EnderecoResponseDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.mapper.EnderecoMapper;
@@ -30,6 +24,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Tag(name = "Endereco", description = "Contem todas as operações relativas ao recurso de Endereço.")
 @RequiredArgsConstructor

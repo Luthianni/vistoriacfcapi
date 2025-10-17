@@ -16,12 +16,12 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class JwtUtils {
 	
-	public static final String JWT_BEARER = "Bearer";
+	public static final String JWT_BEARER = "Bearer ";
 	public static final String JWT_AUTHORIZATION = "Authorization";
 	public static final String SECRET_KEY = "0123456789-0123456789-0123456789";
 	public static final long EXPIRE_DAYS = 0;
 	public static final long EXPIRE_HOURS = 0;
-	public static final long EXPIRE_MINUTES = 60000;
+	public static final long EXPIRE_MINUTES = 10;
 	
 	private JwtUtils() {
 		
@@ -39,19 +39,19 @@ public class JwtUtils {
 
 	public static JwtToken createToken(String username, String role, Long id) {
 		Date issuedAt = new Date();
-		Date expirationDate = toExpireDate(issuedAt);
+		Date limit = toExpireDate(issuedAt);
 		String token = Jwts.builder()
 				.setHeaderParam("type", "JWT")
 				.setSubject(username)
 				.claim("id", id) 
 				.setIssuedAt(issuedAt)
-				.setExpiration(expirationDate)
+				.setExpiration(limit)
 				.signWith(generatekey(), SignatureAlgorithm.HS256)
 				.claim("role", role)
 				.compact();
-	
+        log.info(String.format("Token: %s", token));
 		return new JwtToken(token, id);
-	}
+    }
 		
 	private static Claims getClaimsFromToken(String token) {
 		try {
@@ -83,7 +83,7 @@ public class JwtUtils {
 
 	private static String refactorToken(String token) {
 		if (token.contains(JWT_BEARER)) {
-			return token.substring(JWT_BEARER.length());
+			return token.substring(JWT_BEARER.length()).trim();
 		}
 		return token;
 	}

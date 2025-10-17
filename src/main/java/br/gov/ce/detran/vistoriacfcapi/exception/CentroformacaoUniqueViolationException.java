@@ -1,8 +1,8 @@
 package br.gov.ce.detran.vistoriacfcapi.exception;
 
-public class CnpjUniqueViolationException extends RuntimeException {
+public class CentroformacaoUniqueViolationException extends RuntimeException {
 
-    public CnpjUniqueViolationException (String message) {
+    public CentroformacaoUniqueViolationException(String message) {
         super(message);
     }
     

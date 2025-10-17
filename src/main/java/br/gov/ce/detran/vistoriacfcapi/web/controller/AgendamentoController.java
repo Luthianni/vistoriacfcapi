@@ -3,20 +3,11 @@ package br.gov.ce.detran.vistoriacfcapi.web.controller;
 import java.util.HashMap;
 import java.util.List;
 
-import br.gov.ce.detran.vistoriacfcapi.entity.Agendamento;
-import br.gov.ce.detran.vistoriacfcapi.entity.Endereco;
-import br.gov.ce.detran.vistoriacfcapi.entity.StatusAgendamento;
-import br.gov.ce.detran.vistoriacfcapi.entity.TipoVistoria;
-import br.gov.ce.detran.vistoriacfcapi.jwt.JwtUserDetails;
-import br.gov.ce.detran.vistoriacfcapi.repository.AgendamentoRepository;
-import br.gov.ce.detran.vistoriacfcapi.service.CFCService;
-import br.gov.ce.detran.vistoriacfcapi.service.UsuarioService;
-import br.gov.ce.detran.vistoriacfcapi.web.dto.mapper.AgendamentoMapper;
-import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -27,18 +18,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.gov.ce.detran.vistoriacfcapi.entity.Agendamento;
+import br.gov.ce.detran.vistoriacfcapi.entity.Endereco;
+import br.gov.ce.detran.vistoriacfcapi.entity.StatusAgendamento;
+import br.gov.ce.detran.vistoriacfcapi.entity.TipoVistoria;
+import br.gov.ce.detran.vistoriacfcapi.jwt.JwtUserDetails;
+import br.gov.ce.detran.vistoriacfcapi.repository.AgendamentoRepository;
 import br.gov.ce.detran.vistoriacfcapi.service.AgendamentoService;
+import br.gov.ce.detran.vistoriacfcapi.service.CFCService;
+import br.gov.ce.detran.vistoriacfcapi.service.UsuarioService;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.AgendamentoCreateDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.AgendamentoResponseDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.HorarioDisponivelDto;
+import br.gov.ce.detran.vistoriacfcapi.web.dto.mapper.AgendamentoMapper;
 import br.gov.ce.detran.vistoriacfcapi.web.exception.ErrorMessage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 
 
 
@@ -61,6 +61,7 @@ public class AgendamentoController {
                     content = @Content(schema = @Schema(implementation = ErrorMessage.class)))
     })
     @PostMapping
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
     public ResponseEntity<AgendamentoResponseDto> create(@RequestBody @Valid AgendamentoCreateDto createDto,
                                                          @AuthenticationPrincipal JwtUserDetails userDetails) {
         logger.info("Criando um novo agendamento: {}", createDto);

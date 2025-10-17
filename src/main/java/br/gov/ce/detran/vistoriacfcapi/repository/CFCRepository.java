@@ -9,4 +9,6 @@ public interface CFCRepository extends JpaRepository <CFC, Long>{
    boolean existsByCnpj(String cnpj);
 
    CFC findByCnpj(String cnpj);
+
+    boolean existsByCnpjAndAtivoTrue(String cnpj);
 }

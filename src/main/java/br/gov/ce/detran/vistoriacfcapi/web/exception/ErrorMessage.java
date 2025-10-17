@@ -30,7 +30,7 @@ public class ErrorMessage {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Map<String, String> errors;
 
-    public ErrorMessage() {
+    public ErrorMessage(String internalError, String erroInternoDoServidor) {
 
     }
 

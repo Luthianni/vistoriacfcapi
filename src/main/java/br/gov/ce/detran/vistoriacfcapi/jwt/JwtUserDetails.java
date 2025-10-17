@@ -5,13 +5,17 @@ import org.springframework.security.core.userdetails.User;
 
 import br.gov.ce.detran.vistoriacfcapi.entity.Usuario;
 
+
 public class JwtUserDetails extends User {
 
     
     private Usuario usuario;
 
     public JwtUserDetails(Usuario usuario) {
-        super(usuario.getUsername(), usuario.getPassword(), AuthorityUtils.createAuthorityList(usuario.getRole().name()));
+        super(
+                usuario.getUsername(),
+                usuario.getPassword(),
+                AuthorityUtils.createAuthorityList(usuario.getRole().name()));
         this.usuario = usuario;
     }
 

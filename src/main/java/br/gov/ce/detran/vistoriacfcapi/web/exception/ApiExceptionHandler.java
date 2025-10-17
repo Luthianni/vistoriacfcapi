@@ -1,5 +1,7 @@
 package br.gov.ce.detran.vistoriacfcapi.web.exception;
 
+import br.gov.ce.detran.vistoriacfcapi.entity.CFC;
+import br.gov.ce.detran.vistoriacfcapi.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -9,12 +11,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.gov.ce.detran.vistoriacfcapi.exception.CpfUniqueViolationException;
-import br.gov.ce.detran.vistoriacfcapi.exception.EntityNotFoundException;
-import br.gov.ce.detran.vistoriacfcapi.exception.PasswordInvalidException;
-import br.gov.ce.detran.vistoriacfcapi.exception.UsernameUniqueViolationException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+
 
 @Slf4j
 @RestControllerAdvice
@@ -48,7 +47,10 @@ public class ApiExceptionHandler {
                                 .body(new ErrorMessage(request, HttpStatus.NOT_FOUND, ex.getMessage()));
         }
 
-        @ExceptionHandler({UsernameUniqueViolationException.class, CpfUniqueViolationException.class})
+        @ExceptionHandler({UsernameUniqueViolationException.class,
+                CpfUniqueViolationException.class,
+                CentroformacaoUniqueViolationException.class,
+                CnpjUniqueViolationException.class})
         public ResponseEntity<ErrorMessage> uniqueViolationException(RuntimeException ex, HttpServletRequest request) {
                 log.error("Api Error - ", ex);
                 return ResponseEntity
@@ -68,4 +70,5 @@ public class ApiExceptionHandler {
                                 .body(new ErrorMessage(request, HttpStatus.UNPROCESSABLE_ENTITY, "Campo(s) invalido(s)",
                                                 result));
         }
+
 }

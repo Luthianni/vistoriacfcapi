@@ -3,7 +3,6 @@ package br.gov.ce.detran.vistoriacfcapi.entity;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;

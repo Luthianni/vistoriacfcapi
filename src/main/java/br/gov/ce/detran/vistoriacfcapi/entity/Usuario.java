@@ -15,6 +15,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+
 import org.springframework.format.annotation.DateTimeFormat;
 
 
@@ -53,9 +54,6 @@ public class Usuario extends Entidade implements Serializable {
 	private Role role = Role.ROLE_VISTORIADOR;
 	
 	public enum Role {
-	
 		ROLE_ADMIN, ROLE_VISTORIADOR
 	}
-
-   
 }

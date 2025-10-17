@@ -44,24 +44,19 @@ public class ProfileController {
         @Autowired
         private UsuarioService usuarioService;
 
-        @Operation(summary = "Criar um novo Profile", description = "Recurso para criar um novo profile vinculado a um usuário cadastrado. " +
-                "Requisição exige uso de um bearer token.'",
-                responses = {
-                        @ApiResponse(responseCode = "201", description = "Recurso criado com sucesso",
-                                content = @Content(mediaType = "application/json;charset=UTF-8", schema = @Schema(implementation = ProfileResponseDto.class))),
-                        @ApiResponse(responseCode = "409", description = "CPF já possui cadastrado no sistema",
-                                content = @Content(mediaType = "application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class))),
-                        @ApiResponse(responseCode = "422", description = "Recurso não processados por falta de dados ou dados invalidos",
-                                content = @Content(mediaType = "Application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class))),
-                        @ApiResponse(responseCode = "403", description = "Recurso não permiti ao perfil SERVIDOR",
-                                content = @Content(mediaType = "Application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class)))
-                }
-        )
+        @Operation(summary = "Criar um novo Profile", description = "Recurso para criar um novo profile vinculado a um usuário cadastrado. "
+                        +
+                        "Requisição exige uso de um bearer token.'", responses = {
+                                        @ApiResponse(responseCode = "201", description = "Recurso criado com sucesso", content = @Content(mediaType = "application/json;charset=UTF-8", schema = @Schema(implementation = ProfileResponseDto.class))),
+                                        @ApiResponse(responseCode = "409", description = "CPF já possui cadastrado no sistema", content = @Content(mediaType = "application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class))),
+                                        @ApiResponse(responseCode = "422", description = "Recurso não processados por falta de dados ou dados invalidos", content = @Content(mediaType = "Application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class))),
+                                        @ApiResponse(responseCode = "403", description = "Recurso não permiti ao perfil SERVIDOR", content = @Content(mediaType = "Application/json;charset=UTF-8", schema = @Schema(implementation = ErrorMessage.class)))
+                        })
 
         @PostMapping
         @PreAuthorize("hasRole('ADMIN')")
         public ResponseEntity<ProfileResponseDto> create(@Valid @RequestBody ProfileCreateDto dto,
-                                                         @AuthenticationPrincipal JwtUserDetails userDetails) {
+                        @AuthenticationPrincipal JwtUserDetails userDetails) {
 
                 Profile profile = ProfileMapper.toProfile(dto);
                 profile.setUsuario(usuarioService.buscarPorId(userDetails.getId()));
@@ -81,13 +76,12 @@ public class ProfileController {
                 result.put("cpf", dto.getCpf());
                 result.put("foto", dto.getFoto());
 
-
                 return ResponseEntity.status(HttpStatus.CREATED).body(ProfileMapper.toDto(profile));
 
         }
 
         @GetMapping("/{id}")
-//@PreAuthorize("hasRole('ADMIN') OR (#id == authentication.principal.id)")
+        @PreAuthorize("hasRole('ADMIN') or hasRole('VISTORIADOR')")
         public ResponseEntity<?> getById(@PathVariable Long id) {
 
                 Profile profile = profileService.buscarPorId(id);
@@ -100,9 +94,9 @@ public class ProfileController {
                         result.put("matricula", profile.getMatricula());
                         result.put("email", profile.getEmail());
                         result.put("telefone", profile.getTelefone());
-                        result.put("foto", profile.getFoto());
+//                        result.put("foto", profile.getFoto());
 
-                        String fotoBase64 = profile.getFoto();
+//                        String fotoBase64 = profile.getFoto();
                         result.put("fotoBase64", profile.getFotoBase64());
 
                         // Criando o objeto final para retornar
@@ -121,5 +115,3 @@ public class ProfileController {
                 }
         }
 }
-
-

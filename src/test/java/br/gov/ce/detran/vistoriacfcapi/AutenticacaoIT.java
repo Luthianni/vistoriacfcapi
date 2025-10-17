@@ -34,8 +34,7 @@ public class AutenticacaoIT {
         org.assertj.core.api.Assertions.assertThat(responseBody).isNotNull();
     }
 
-    @SuppressWarnings("null")
-@Test
+    @Test
     public void autenticar_ComCredenciaisInvalidas_RetornarErrorMessageStatus400() {
         ErrorMessage responseBody = testClient
                 .post()
