@@ -3,8 +3,6 @@ package br.gov.ce.detran.vistoriacfcapi.web.dto.mapper;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.modelmapper.ModelMapper;
-
 import br.gov.ce.detran.vistoriacfcapi.entity.Profile;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.ProfileCreateDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.ProfileResponseDto;
@@ -15,11 +13,26 @@ import lombok.NoArgsConstructor;
 public class ProfileMapper {
     
     public static Profile toProfile(ProfileCreateDto dto) {
-        return new ModelMapper().map(dto, Profile.class);
+        Profile profile = new Profile();
+        profile.setNome(dto.getNome());
+        profile.setCpf(dto.getCpf());
+        profile.setMatricula(dto.getMatricula());
+        profile.setEmail(dto.getEmail());
+        profile.setTelefone(dto.getTelefone());
+        profile.setFoto(dto.getFoto());
+        return profile;
     }
 
     public static ProfileResponseDto toDto(Profile profile) {
-        return new ModelMapper().map(profile, ProfileResponseDto.class);
+        ProfileResponseDto dto = new ProfileResponseDto();
+        dto.setId(profile.getId());
+        dto.setNome(profile.getNome());
+        dto.setCpf(profile.getCpf());
+        dto.setMatricula(profile.getMatricula());
+        dto.setEmail(profile.getEmail());
+        dto.setTelefone(profile.getTelefone());
+        dto.setFoto(profile.getFoto());
+        return dto;
     }
 
     public static List<ProfileResponseDto> toListDto(List<Profile> profiles) {

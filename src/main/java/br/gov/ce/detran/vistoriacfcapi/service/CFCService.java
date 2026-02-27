@@ -2,63 +2,54 @@ package br.gov.ce.detran.vistoriacfcapi.service;
 
 
 import java.util.List;
-import java.util.Optional;
 
-import br.gov.ce.detran.vistoriacfcapi.repository.EnderecoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.gov.ce.detran.vistoriacfcapi.entity.CFC;
-import br.gov.ce.detran.vistoriacfcapi.entity.Endereco;
 import br.gov.ce.detran.vistoriacfcapi.exception.CnpjUniqueViolationException;
 import br.gov.ce.detran.vistoriacfcapi.repository.CFCRepository;
+import br.gov.ce.detran.vistoriacfcapi.web.dto.CFCCreateDto;
+import br.gov.ce.detran.vistoriacfcapi.web.dto.mapper.CFCMapper;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class CFCService {
-    
-    private final CFCRepository cFCRepository;
-    private final EnderecoRepository enderecoRepository;
-    
-    @Transactional
-    public CFC salvar(CFC cfc) {
-        // Salva o endereço se ele ainda não tiver um ID
-        if (cfc.getEndereco() != null && cfc.getEndereco().getId() == null) {
-            Endereco savedEndereco = enderecoRepository.save(cfc.getEndereco());
-            cfc.setEndereco(savedEndereco);
-        }
-        return cFCRepository.save(cfc);
+
+    private final CFCRepository cfcRepository;
+    private final UsuarioService usuarioService;
+
+   @Transactional
+public CFC criar(CFCCreateDto dto, Long usuarioId) {
+
+    if (cfcRepository.existsByCnpj(dto.getCnpj())) {
+        throw new CnpjUniqueViolationException("CNPJ já cadastrado");
     }
 
-    public CFC buscarPorCnpj(String cnpj) {
-        return cFCRepository.findByCnpj(cnpj);
+    CFC cfc = CFCMapper.toEntity(dto);
+    cfc.setUsuario(usuarioService.buscarPorId(usuarioId));
+
+    return cfcRepository.save(cfc);
+}
+
+
+    @Transactional(readOnly = true)
+    public List<CFC> buscarTodos() {
+        return cfcRepository.findAll();
     }
 
     @Transactional(readOnly = true)
     public CFC buscarPorId(Long id) {
-        return cFCRepository.findById(id).orElseThrow(
-            () -> new EntityNotFoundException(String.format("CFC id=%s não encontrado no sistema", id))); 
+        return cfcRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("CFC não encontrado"));
     }
 
     @Transactional(readOnly = true)
-    public List<CFC> buscarTodos() {
-        return cFCRepository.findAll();
+    public CFC buscarPorCnpj(String cnpj) {
+        return cfcRepository.findByCnpj(cnpj);
     }
-
-   
-    public Optional<Endereco> existsByCnpj(String cnpj) {
-        
-        throw new UnsupportedOperationException("Unimplemented method 'existsByCnpj'");
-    }
-
     
-    
-
-     
 }
+

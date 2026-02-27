@@ -3,9 +3,6 @@ package br.gov.ce.detran.vistoriacfcapi.web.dto.mapper;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
-import org.modelmapper.ModelMapper;
-
 import br.gov.ce.detran.vistoriacfcapi.entity.Vistoria;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.VistoriaCreateDto;
 import br.gov.ce.detran.vistoriacfcapi.web.dto.VistoriaResponseDto;
@@ -16,18 +13,19 @@ import lombok.NoArgsConstructor;
 public class VistoriaMapper {
 
     public static Vistoria toVistoria(VistoriaCreateDto dto) {
-
-        return new ModelMapper().map(dto, Vistoria.class);
+        Vistoria vistoria = new Vistoria();
+        vistoria.setDataAgendada(dto.getDataAgendada());
+        return vistoria;
     }
 
     public static VistoriaResponseDto toDto(Vistoria vistoria) {
-        return new ModelMapper().map(vistoria, VistoriaResponseDto.class);
+        VistoriaResponseDto dto = new VistoriaResponseDto();
+        dto.setId(vistoria.getId());
+        dto.setDataAgendada(vistoria.getDataAgendada());
+        return dto;
     }
-
 
     public static List<VistoriaResponseDto> toListDto(List<Vistoria> vistorias) {
-        return vistorias.stream().map(visto -> toDto(visto)).collect(Collectors.toList());
+        return vistorias.stream().map(VistoriaMapper::toDto).collect(Collectors.toList());
     }
-
-        
 }

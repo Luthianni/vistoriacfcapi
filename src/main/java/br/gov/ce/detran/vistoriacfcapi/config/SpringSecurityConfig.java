@@ -38,12 +38,13 @@ public class SpringSecurityConfig {
                 .httpBasic(basic -> basic.disable())
                 .authorizeHttpRequests(auth -> auth                        
                         .requestMatchers(HttpMethod.POST, "api/v1/auth").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "api/v1/usuarios").permitAll()
                         .requestMatchers(HttpMethod.POST, "api/v1/profile").permitAll()
                         .requestMatchers(HttpMethod.POST, "api/v1/validateToken").permitAll()
                         .requestMatchers(HttpMethod.POST, "api/v1/agendamento").authenticated()
                         .requestMatchers(HttpMethod.GET, "api/v1/{id}").authenticated()
-                        .requestMatchers(HttpMethod.GET, "centroFormacaoCondutores/cnpj/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "centroFormacaoCondutores/**").authenticated()
                         .requestMatchers(DOCUMENTATION_OPENAPI).permitAll()
                         .anyRequest().authenticated()
                 ).sessionManagement(

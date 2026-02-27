@@ -1,54 +1,42 @@
 package br.gov.ce.detran.vistoriacfcapi.web.dto;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Setter
+import java.util.List;
+
 @Getter
-@NoArgsConstructor @AllArgsConstructor
+@Setter
 public class CFCCreateDto {
-    // Getters e setters
-    @NotNull(message = "O CNPJ é obrigatório")
+
+    @NotBlank(message = "O CNPJ é obrigatório")
     private String cnpj;
 
-    @NotNull(message = "O centro de formação é obrigatório")
+    @NotBlank(message = "O centro de formação é obrigatório")
     private String centroDeFormacao;
 
-    @NotNull(message = "O nome fantasia é obrigatório")
+    @NotBlank(message = "O nome fantasia é obrigatório")
     private String fantasia;
 
-    @NotNull(message = "O tipo é obrigatório")
+    @NotBlank(message = "O tipo é obrigatório")
     private String tipo;
 
-    private String telefone; // Alterado para String simples, já que ReceitaWS retorna assim
+    @NotEmpty(message = "Informe ao menos um telefone")
+    private List<String> telefones;
 
-    @NotNull(message = "O email é obrigatório")
+    @NotBlank
     @Email(message = "Email inválido")
     private String email;
 
-    @NotNull(message = "O CEP é obrigatório")
-    private String cep;
-
-    @NotNull(message = "O endereço é obrigatório")
-    private String endereco; // Alterado de "logradouro" para "endereco"
-
-    @NotNull(message = "O número é obrigatório")
-    private String numero;
-
+    // Endereço
+    @NotBlank private String cep;
+    @NotBlank private String endereco;
+    @NotBlank private String numero;
     private String complemento;
-
-    @NotNull(message = "O bairro é obrigatório")
-    private String bairro;
-
-    @NotNull(message = "A cidade é obrigatória")
-    private String cidade;
-
-    @NotNull(message = "O estado é obrigatório")
-    private String estado; // Alterado de "uf" para "estado"
-
-    private String data;
+    @NotBlank private String bairro;
+    @NotBlank private String cidade;
+    @NotBlank private String estado;
 }
